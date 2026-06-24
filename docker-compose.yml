@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      - RAPIDAPI_KEY=${RAPIDAPI_KEY:-}
+      - RAPIDAPI_HOST=exercisedb.p.rapidapi.com
+      - EXERCISEDB_BASE_URL=https://exercisedb.p.rapidapi.com
+      - DATABASE_URL=sqlite:////app/dbdata/app.db
+    volumes:
+      - gymdata:/app/dbdata
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    environment:
+      - BACKEND_URL=http://backend:8000
+      - PUBLIC_API_URL=http://localhost:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+
+volumes:
+  gymdata:

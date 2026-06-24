@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.env
+api_key.txt
+.streamlit/secrets.toml
+*.db
+backend/data/app.db
+*.pdf
+.idea/
+.vscode/
+.preview/
