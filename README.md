@@ -15,12 +15,6 @@ ExerciseDB. Считает нагрузку по группам мышц, пок
 
 ## Архитектура
 
-```
-Streamlit (UI) --HTTP--> FastAPI --> SQLite
-                            |
-                            +-- ExerciseDB (RapidAPI): разовая загрузка -> SQLite
-```
-
 Разделение фронтенд/бэкенд: Streamlit ходит в FastAPI только по HTTP, бизнес-логика
 и данные — на бэкенде.
 
